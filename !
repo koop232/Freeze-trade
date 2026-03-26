@@ -1,0 +1,271 @@
+--// FREEZE TRADE - FAKE UI ONLY
+--// Visual mockup, no real functionality
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+local CoreGui = game:GetService("CoreGui")
+
+local player = Players.LocalPlayer
+
+-- remove old ui
+pcall(function()
+	local old = CoreGui:FindFirstChild("FreezeTradeUI")
+	if old then
+		old:Destroy()
+	end
+end)
+
+-- screen gui
+local gui = Instance.new("ScreenGui")
+gui.Name = "FreezeTradeUI"
+gui.ResetOnSpawn = false
+gui.IgnoreGuiInset = true
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = CoreGui
+
+-- main frame
+local main = Instance.new("Frame")
+main.Name = "Main"
+main.Size = UDim2.new(0, 420, 0, 235)
+main.Position = UDim2.new(0.5, -210, 0.5, -117)
+main.BackgroundColor3 = Color3.fromRGB(8, 8, 8)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 18)
+mainCorner.Parent = main
+
+-- neon outline
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0, 255, 120)
+stroke.Thickness = 2.2
+stroke.Transparency = 0
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+stroke.Parent = main
+
+-- glow frame
+local glow = Instance.new("ImageLabel")
+glow.Name = "Glow"
+glow.AnchorPoint = Vector2.new(0.5, 0.5)
+glow.Position = UDim2.new(0.5, 0, 0.5, 0)
+glow.Size = UDim2.new(1, 70, 1, 70)
+glow.BackgroundTransparency = 1
+glow.Image = "rbxassetid://5028857084"
+glow.ImageColor3 = Color3.fromRGB(0, 255, 120)
+glow.ImageTransparency = 0.35
+glow.ZIndex = 0
+glow.Parent = main
+
+-- top bar
+local topBar = Instance.new("Frame")
+topBar.Name = "TopBar"
+topBar.Size = UDim2.new(1, 0, 0, 42)
+topBar.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+topBar.BorderSizePixel = 0
+topBar.Parent = main
+
+local topCorner = Instance.new("UICorner")
+topCorner.CornerRadius = UDim.new(0, 18)
+topCorner.Parent = topBar
+
+local topFix = Instance.new("Frame")
+topFix.Size = UDim2.new(1, 0, 0, 18)
+topFix.Position = UDim2.new(0, 0, 1, -18)
+topFix.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+topFix.BorderSizePixel = 0
+topFix.Parent = topBar
+
+-- title
+local title = Instance.new("TextLabel")
+title.Name = "Title"
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, -90, 1, 0)
+title.Position = UDim2.new(0, 16, 0, 0)
+title.Font = Enum.Font.GothamBlack
+title.Text = "FREEZE TRADE"
+title.TextColor3 = Color3.fromRGB(0, 255, 120)
+title.TextSize = 24
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = topBar
+
+-- status text
+local status = Instance.new("TextLabel")
+status.Name = "Status"
+status.BackgroundTransparency = 1
+status.Size = UDim2.new(1, -32, 0, 28)
+status.Position = UDim2.new(0, 16, 0, 62)
+status.Font = Enum.Font.GothamMedium
+status.Text = "Status: READY"
+status.TextColor3 = Color3.fromRGB(170, 255, 200)
+status.TextSize = 17
+status.TextXAlignment = Enum.TextXAlignment.Left
+status.Parent = main
+
+-- desc
+local desc = Instance.new("TextLabel")
+desc.Name = "Desc"
+desc.BackgroundTransparency = 1
+desc.Size = UDim2.new(1, -32, 0, 48)
+desc.Position = UDim2.new(0, 16, 0, 92)
+desc.Font = Enum.Font.Gotham
+desc.Text = "Trade control panel loaded. Press the button below to simulate freeze trade mode."
+desc.TextWrapped = true
+desc.TextColor3 = Color3.fromRGB(110, 255, 160)
+desc.TextSize = 14
+desc.TextXAlignment = Enum.TextXAlignment.Left
+desc.TextYAlignment = Enum.TextYAlignment.Top
+desc.Parent = main
+
+-- decorative line
+local line = Instance.new("Frame")
+line.Size = UDim2.new(1, -32, 0, 1)
+line.Position = UDim2.new(0, 16, 0, 150)
+line.BackgroundColor3 = Color3.fromRGB(0, 255, 120)
+line.BackgroundTransparency = 0.25
+line.BorderSizePixel = 0
+line.Parent = main
+
+-- button holder
+local buttonHolder = Instance.new("Frame")
+buttonHolder.BackgroundTransparency = 1
+buttonHolder.Size = UDim2.new(1, -32, 0, 54)
+buttonHolder.Position = UDim2.new(0, 16, 1, -74)
+buttonHolder.Parent = main
+
+-- fake action button
+local freezeButton = Instance.new("TextButton")
+freezeButton.Name = "FreezeButton"
+freezeButton.Size = UDim2.new(1, 0, 1, 0)
+freezeButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+freezeButton.AutoButtonColor = false
+freezeButton.Text = "FREEZE"
+freezeButton.Font = Enum.Font.GothamBlack
+freezeButton.TextSize = 22
+freezeButton.TextColor3 = Color3.fromRGB(0, 255, 120)
+freezeButton.Parent = buttonHolder
+
+local btnCorner = Instance.new("UICorner")
+btnCorner.CornerRadius = UDim.new(0, 14)
+btnCorner.Parent = freezeButton
+
+local btnStroke = Instance.new("UIStroke")
+btnStroke.Color = Color3.fromRGB(0, 255, 120)
+btnStroke.Thickness = 2
+btnStroke.Parent = freezeButton
+
+local btnGlow = Instance.new("ImageLabel")
+btnGlow.BackgroundTransparency = 1
+btnGlow.AnchorPoint = Vector2.new(0.5, 0.5)
+btnGlow.Position = UDim2.new(0.5, 0, 0.5, 0)
+btnGlow.Size = UDim2.new(1, 40, 1, 40)
+btnGlow.Image = "rbxassetid://5028857084"
+btnGlow.ImageColor3 = Color3.fromRGB(0, 255, 120)
+btnGlow.ImageTransparency = 0.55
+btnGlow.ZIndex = freezeButton.ZIndex - 1
+btnGlow.Parent = freezeButton
+
+-- close button
+local close = Instance.new("TextButton")
+close.Name = "Close"
+close.Size = UDim2.new(0, 32, 0, 32)
+close.Position = UDim2.new(1, -42, 0, 5)
+close.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+close.Text = "X"
+close.Font = Enum.Font.GothamBold
+close.TextSize = 16
+close.TextColor3 = Color3.fromRGB(0, 255, 120)
+close.AutoButtonColor = false
+close.Parent = topBar
+
+local closeCorner = Instance.new("UICorner")
+closeCorner.CornerRadius = UDim.new(0, 10)
+closeCorner.Parent = close
+
+local closeStroke = Instance.new("UIStroke")
+closeStroke.Color = Color3.fromRGB(0, 255, 120)
+closeStroke.Thickness = 1.5
+closeStroke.Parent = close
+
+-- dragging
+local UIS = game:GetService("UserInputService")
+local dragging = false
+local dragStart, startPos
+
+topBar.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = main.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+UIS.InputChanged:Connect(function(input)
+	if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+		local delta = input.Position - dragStart
+		main.Position = UDim2.new(
+			startPos.X.Scale, startPos.X.Offset + delta.X,
+			startPos.Y.Scale, startPos.Y.Offset + delta.Y
+		)
+	end
+end)
+
+-- animations
+local function tween(obj, t, props)
+	return TweenService:Create(obj, TweenInfo.new(t, Enum.EasingStyle.Quart, Enum.EasingDirection.Out), props)
+end
+
+local function pulseButton()
+	while gui.Parent do
+		tween(btnStroke, 0.9, {Thickness = 2.8}):Play()
+		tween(stroke, 0.9, {Thickness = 2.8}):Play()
+		task.wait(0.9)
+		tween(btnStroke, 0.9, {Thickness = 2}):Play()
+		tween(stroke, 0.9, {Thickness = 2.2}):Play()
+		task.wait(0.9)
+	end
+end
+
+task.spawn(pulseButton)
+
+freezeButton.MouseButton1Click:Connect(function()
+	freezeButton.Text = "FREEZING..."
+	status.Text = "Status: FREEZE MODE"
+	desc.Text = "Freeze trade visual activated successfully."
+	
+	tween(freezeButton, 0.12, {BackgroundColor3 = Color3.fromRGB(0, 25, 10)}):Play()
+	tween(btnGlow, 0.12, {ImageTransparency = 0.35}):Play()
+	task.wait(0.2)
+	tween(freezeButton, 0.12, {BackgroundColor3 = Color3.fromRGB(0, 0, 0)}):Play()
+
+	task.wait(1.1)
+
+	freezeButton.Text = "FREEZE"
+	status.Text = "Status: READY"
+	desc.Text = "Trade control panel loaded. Press the button below to simulate freeze trade mode."
+	tween(btnGlow, 0.2, {ImageTransparency = 0.55}):Play()
+end)
+
+close.MouseButton1Click:Connect(function()
+	tween(main, 0.18, {
+		Size = UDim2.new(0, 390, 0, 0),
+		BackgroundTransparency = 1
+	}):Play()
+	task.wait(0.2)
+	gui:Destroy()
+end)
+
+-- spawn animation
+main.Size = UDim2.new(0, 0, 0, 0)
+main.Position = UDim2.new(0.5, 0, 0.5, 0)
+
+tween(main, 0.35, {
+	Size = UDim2.new(0, 420, 0, 235),
+	Position = UDim2.new(0.5, -210, 0.5, -117)
+}):Play()
